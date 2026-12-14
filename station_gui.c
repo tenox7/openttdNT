@@ -363,7 +363,7 @@ static void StationViewWndProc(Window *w, WindowEvent *e)
 			
 			/* toggle height/widget set */
 			w->height ^= (210 ^ 110);
-			*(uint32*)&w->widget ^= (uint32)_station_view_expanded_widgets ^ (uint32)_station_view_widgets;
+			w->widget = (w->widget == _station_view_widgets) ? _station_view_expanded_widgets : _station_view_widgets;
 
 			SetWindowDirty(w);
 			break;
