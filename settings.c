@@ -559,8 +559,8 @@ static void load_setting_desc(IniFile *ini, SettingDesc *desc, void *grpname, vo
 		
 		// get ptr to array
 		ptr = desc->ptr;
-		if ( (uint32)ptr < 0x10000)
-			ptr = (byte*)base + (uint32)ptr;
+		if ( (size_t)ptr < 0x10000)
+			ptr = (byte*)base + (size_t)ptr;
 
 		switch(desc->flags & 0xF) {
 		// all these are stored in the same way
@@ -630,8 +630,8 @@ static void save_setting_desc(IniFile *ini, SettingDesc *desc, void *grpname, vo
 
 		// get ptr to array
 		ptr = desc->ptr;
-		if ( (uint32)ptr < 0x10000)
-			ptr = (byte*)base + (uint32)ptr;
+		if ( (size_t)ptr < 0x10000)
+			ptr = (byte*)base + (size_t)ptr;
 		
 		if (item->value != NULL) {
 			// check if the value is the same as the old value	
