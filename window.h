@@ -176,7 +176,11 @@ struct Window {
 	//const WindowDesc *desc;
 	uint32 desc_flags;
 
+#ifdef _WIN64
+	__declspec(align(8)) byte custom[24];	// querystr_d: 10 bytes, then a 64-bit pointer
+#else
 	byte custom[16];
+#endif
 };
 
 typedef struct {

@@ -144,8 +144,12 @@ enum {
 // Compile time assertions
 #define assert_compile(expr) void __ct_assert__(int a[1 - 2 * !(expr)]);
 
-// Pointers of 32 or 64 bits (64: Windows XP on ARM64): where a pointer was kept in a uint32, it no longer is.
-assert_compile(sizeof(void*) == 4 || sizeof(void*) == 8);
+// Pointers of 32 bits, or of 64 on 64-bit Windows (XP on ARM64)
+#ifdef _WIN64
+assert_compile(sizeof(void*) == 8);
+#else
+assert_compile(sizeof(void*) == 4);
+#endif
 assert_compile(sizeof(uint32) == 4);
 assert_compile(sizeof(uint16) == 2);
 assert_compile(sizeof(uint8)	== 1);

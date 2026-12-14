@@ -321,6 +321,11 @@ extern "C" {
 #  endif
 #endif
 
+/* 64-bit Windows: a pointer of 64 bits, but long of 32 (the fallback below) */
+#if !defined(lzo_ptr_t) && defined(_WIN64)
+#  define lzo_ptr_t	unsigned __int64
+#  define lzo_sptr_t	__int64
+#endif
 #if !defined(__LZO_HAVE_PTR_T)
 #  if defined(lzo_ptr_t)
 #	define __LZO_HAVE_PTR_T
